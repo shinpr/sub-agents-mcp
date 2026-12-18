@@ -106,7 +106,7 @@ Set `AGENT_TYPE` to the backend you already use:
 | `glm` | GLM (Z.ai) | `claude` |
 | `kimi` | Kimi | `claude` |
 | `grok` | Grok Build | `grok` |
-| `antigravity` | Google Antigravity | `agy` 1.1.12+ |
+| `antigravity` | Google Antigravity | `agy` (for `safe-edit`, 1.3.5+ on macOS and Linux, 1.4.4+ on Windows) |
 | `gemini` | Gemini CLI (compatibility) | `gemini` |
 | `opencode` | OpenCode | `opencode` |
 | `mcode` | MiniMax Code | `mcode` |
