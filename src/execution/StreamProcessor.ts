@@ -215,6 +215,20 @@ export class StreamProcessor {
 
     const status = payload['status']
     if (status === 'SUCCESS') {
+      // Headless agy can report SUCCESS after denying a tool with no answer.
+      const denied = payload['denied_actions']
+      if (!payload['response'].trim() && Array.isArray(denied) && denied.length > 0) {
+        const actions = denied.flatMap((item: unknown) =>
+          this.isRecord(item) && typeof item['action'] === 'string' ? [item['action']] : []
+        )
+        this.resultJson = {
+          ...this.normalizeError({
+            error: `Antigravity denied: ${actions.join(', ') || 'unknown action'}`,
+          }),
+          status: 'error',
+        }
+        return true
+      }
       this.resultJson = {
         type: 'result',
         result: payload['response'],

@@ -135,12 +135,19 @@ export const DEFAULT_AGENT_PERMISSION: AgentPermission = 'safe-edit'
 const PERMISSION_FLAGS: Record<AgentType, Record<AgentPermission, readonly string[]>> = {
   codex: {
     'read-only': ['-s', 'read-only'],
-    'safe-edit': ['-s', 'workspace-write', '-c', 'approval_policy=never'],
+    'safe-edit': [
+      '-s',
+      'workspace-write',
+      '-c',
+      'approval_policy=on-request',
+      '-c',
+      'approvals_reviewer=auto_review',
+    ],
     yolo: ['--dangerously-bypass-approvals-and-sandbox'],
   },
   claude: {
     'read-only': ['--permission-mode', 'plan'],
-    'safe-edit': ['--permission-mode', 'acceptEdits'],
+    'safe-edit': ['--permission-mode', 'auto'],
     yolo: ['--dangerously-skip-permissions'],
   },
   glm: {
@@ -173,7 +180,7 @@ const PERMISSION_FLAGS: Record<AgentType, Record<AgentPermission, readonly strin
   },
   antigravity: {
     'read-only': ['--mode', 'plan', '--sandbox'],
-    'safe-edit': ['--mode', 'accept-edits', '--sandbox'],
+    'safe-edit': ['--mode', 'auto'],
     yolo: ['--dangerously-skip-permissions'],
   },
   // OpenCode permissions are supplied through the environment.
