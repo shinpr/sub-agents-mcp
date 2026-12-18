@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AgentManager } from '../../agents/AgentManager.js'
 import type { ServerConfig } from '../../config/ServerConfig.js'
 import { AgentExecutor, createExecutionConfig } from '../../execution/AgentExecutor.js'
+import { StreamProcessor } from '../../execution/StreamProcessor.js'
 import { SessionManager } from '../../session/SessionManager.js'
 import { RunAgentTool } from '../../tools/RunAgentTool.js'
 
@@ -129,6 +130,32 @@ describe('RunAgentTool', () => {
         content: 'Test agent content',
         filePath: '/test/agents/test-agent.md',
         lastModified: new Date(),
+      })
+    })
+
+    it('reports a headless Antigravity denial even when the CLI exits zero', async () => {
+      const stdout = JSON.stringify({
+        event: 'result',
+        result: { status: 'SUCCESS', response: ' ', denied_actions: [{ action: 'command' }] },
+      })
+      const processor = new StreamProcessor('antigravity')
+      vi.spyOn(mockAgentExecutor, 'executeAgent').mockResolvedValue({
+        stdout,
+        stderr: '',
+        exitCode: 0,
+        executionTime: 1,
+        hasResult: processor.processLine(stdout),
+        resultJson: processor.getResult(),
+      })
+      const result = await runAgentTool.execute({
+        agent: 'test-agent',
+        prompt: 'Check',
+        cwd: process.cwd(),
+      })
+      expect(result.isError).toBe(true)
+      expect(result.structuredContent).toMatchObject({
+        status: 'error',
+        result: expect.stringContaining('command'),
       })
     })
 

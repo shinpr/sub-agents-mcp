@@ -135,6 +135,17 @@ describe('StreamProcessor', () => {
       }
     )
 
+    it.each([
+      { response: 'Done', denied_actions: [{ action: 'command' }] },
+      { response: '', denied_actions: [] },
+    ])('preserves Antigravity success for $response with $denied_actions', (payload) => {
+      processor = new StreamProcessor('antigravity')
+      processor.processLine(
+        JSON.stringify({ event: 'result', result: { status: 'SUCCESS', ...payload } })
+      )
+      expect(processor.getResult()).toMatchObject({ status: 'success', result: payload.response })
+    })
+
     it('should normalize an Antigravity error for the MCP error contract', () => {
       processor = new StreamProcessor('antigravity')
 

@@ -154,7 +154,7 @@ describe('AgentExecutor', () => {
 
       expect(mockSpawn).toHaveBeenCalledWith(
         'agy',
-        expect.arrayContaining(['--output-format', 'stream-json', '-p']),
+        ['--mode', 'auto', '--output-format', 'stream-json', '-p', expect.any(String)],
         expect.any(Object)
       )
     })
@@ -873,11 +873,13 @@ describe('AgentExecutor', () => {
 
       await executor.executeAgent({ agent: 'test-agent', prompt: 'Test prompt', cwd: '/tmp' })
 
-      expect(spawnArgs().slice(0, 5)).toEqual([
+      expect(spawnArgs().slice(0, 7)).toEqual([
         '-s',
         'workspace-write',
         '-c',
-        'approval_policy=never',
+        'approval_policy=on-request',
+        '-c',
+        'approvals_reviewer=auto_review',
         'exec',
       ])
     })
@@ -890,7 +892,7 @@ describe('AgentExecutor', () => {
 
       await executor.executeAgent({ agent: 'test-agent', prompt: 'Test prompt', cwd: '/tmp' })
 
-      expect(spawnArgs().slice(0, 2)).toEqual(['--permission-mode', 'acceptEdits'])
+      expect(spawnArgs().slice(0, 2)).toEqual(['--permission-mode', 'auto'])
     })
   })
 

@@ -106,7 +106,7 @@ Set `AGENT_TYPE` to the backend you already use:
 | `glm` | GLM (Z.ai) | `claude` |
 | `kimi` | Kimi | `claude` |
 | `grok` | Grok Build | `grok` |
-| `antigravity` | Google Antigravity | `agy` 1.1.12+ |
+| `antigravity` | Google Antigravity | `agy` (for `safe-edit`, 1.3.5+ on macOS and Linux, 1.4.4+ on Windows) |
 | `gemini` | Gemini CLI (compatibility) | `gemini` |
 | `opencode` | OpenCode | `opencode` |
 | `mcode` | MiniMax Code | `mcode` |
@@ -125,10 +125,8 @@ Set `AGENT_MODEL` to use one model for every agent. Omit it to use the backend's
 `AGENT_PERMISSION` controls what agents may do:
 
 - `read-only` — review and investigation
-- `safe-edit` — edits allowed without approval (default)
+- `safe-edit` — edits with automatic review where supported (default)
 - `yolo` — unrestricted execution
-
-If an agent reports that an action was blocked, choose a less restrictive mode.
 
 How strictly each level is enforced depends on the backend, so treat it as guidance rather than a security boundary.
 

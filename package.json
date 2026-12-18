@@ -1,6 +1,6 @@
 {
   "name": "sub-agents-mcp",
-  "version": "0.15.1",
+  "version": "0.16.0",
   "mcpName": "io.github.shinpr/sub-agents-mcp",
   "description": "MCP server for delegating tasks to specialized AI assistants in Cursor, Claude Code, Codex, Command Code, Google Antigravity, Gemini, GLM, Kimi, Grok, OpenCode, MiniMax Code, and Pi",
   "type": "module",
@@ -70,18 +70,18 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.1"
+    "@modelcontextprotocol/sdk": "^1.32.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.15",
-    "@types/node": "^26.6.4",
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.12",
     "dpdm": "^4.3.0",
     "husky": "^9.1.7",
-    "knip": "^6.40.0",
-    "lint-staged": "^17.6.0",
+    "knip": "^6.55.0",
+    "lint-staged": "^17.7.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.10.1",
   "engines": {
