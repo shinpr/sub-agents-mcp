@@ -125,14 +125,8 @@ Set `AGENT_MODEL` to use one model for every agent. Omit it to use the backend's
 `AGENT_PERMISSION` controls what agents may do:
 
 - `read-only` — review and investigation
-- `safe-edit` — workspace edits with backend-specific approval rules (default)
+- `safe-edit` — edits with automatic review where supported (default)
 - `yolo` — unrestricted execution
-
-With `safe-edit`, Codex uses `workspace-write` with on-request automatic review.
-Claude and Antigravity request Auto mode. Automatic review can authorize actions
-beyond workspace edits and may consume additional model usage. Availability
-depends on the CLI, account and model. If Antigravity denies an action and
-returns no answer, the tool reports an error even if the CLI exits successfully.
 
 How strictly each level is enforced depends on the backend, so treat it as guidance rather than a security boundary.
 
