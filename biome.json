@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "formatter": {
     "enabled": true,
@@ -11,7 +11,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "complexity": {
         "useLiteralKeys": "off",
         "noVoid": "error",
@@ -19,7 +19,8 @@
         "noExcessiveCognitiveComplexity": {
           "level": "error",
           "options": { "maxAllowedComplexity": 15 }
-        }
+        },
+        "noExcessiveNestedCallbacks": "error"
       },
       "style": {
         "noNonNullAssertion": "error",
@@ -48,8 +49,7 @@
         "useExhaustiveSwitchCases": "error",
         "noUnsafeTypeAssertion": "error",
         "noBaseToString": "error",
-        "noMisleadingReturnType": "off",
-        "noExcessiveNestedCallbacks": "error"
+        "noMisleadingReturnType": "off"
       }
     }
   },
